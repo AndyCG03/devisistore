@@ -452,7 +452,7 @@ Actualmente un usuario = un negocio. Para soportar equipos, agrega una tabla `bu
 
 ## Licencia
 
-MIT — libre para uso personal y comercial.
+[MIT](LICENSE): libre para uso personal y comercial.
 
 ---
 
