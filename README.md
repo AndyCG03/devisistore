@@ -1,8 +1,12 @@
-# DevisiStore 🛒
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AndyCG03/andy_clemente_portfolio/main/public/projects/card-devisistore.webp" alt="DevisiStore" width="100%">
+</p>
+
+<h1 align="center">DevisiStore</h1>
+
+<p align="center">Catálogos digitales para negocios, con pedidos por WhatsApp</p>
 
 > Plataforma multi-usuario de catálogos digitales. Cada negocio tiene su propia página pública con productos, imágenes, precios, alta personalización y contacto directo por WhatsApp.
-
----
 
 ## Índice
 
@@ -18,25 +22,21 @@
 10. [Futuros pasos y mejoras](#futuros-pasos-y-mejoras)
 11. [Preguntas frecuentes](#preguntas-frecuentes)
 
----
-
 ## Características
 
 | Módulo | Detalle |
 |--------|---------|
-| 🔐 Autenticación | Sesiones con `express-session`, contraseñas con `bcrypt` |
-| 🔑 Acceso controlado | Solo usuarios con clave de acceso pueden registrarse |
-| 🏪 Perfil de negocio | Nombre, logo, descripción, contacto, redes sociales, horario |
-| 📦 Catálogo de productos | CRUD completo con imágenes, categorías y estados |
-| 🌐 Página pública | URL `/shop/:slug` accesible sin login |
-| 💬 Botón WhatsApp | Enlace directo en cada producto y en la cabecera del negocio |
-| 🔍 Filtros y búsqueda | Por nombre, descripción y categoría |
-| 📄 Paginación | 12 productos por página |
-| 👮 Panel admin | Usuarios, claves, negocios |
-| 🛡️ Seguridad | Helmet, rate-limit en login, validación de inputs |
-| 📱 Diseño responsive | TailwindCSS, mobile-first |
-
----
+| Autenticación | Sesiones con `express-session`, contraseñas con `bcrypt` |
+| Acceso controlado | Solo usuarios con clave de acceso pueden registrarse |
+| Perfil de negocio | Nombre, logo, descripción, contacto, redes sociales, horario |
+| Catálogo de productos | CRUD completo con imágenes, categorías y estados |
+| Página pública | URL `/shop/:slug` accesible sin login |
+| Botón WhatsApp | Enlace directo en cada producto y en la cabecera del negocio |
+| Filtros y búsqueda | Por nombre, descripción y categoría |
+| Paginación | 12 productos por página |
+| Panel admin | Usuarios, claves, negocios |
+| Seguridad | Helmet, rate-limit en login, validación de inputs |
+| Diseño responsive | TailwindCSS, mobile-first |
 
 ## Stack tecnológico
 
@@ -50,8 +50,6 @@ CSS:        TailwindCSS (Play CDN)
 Seguridad:  Helmet, express-rate-limit, express-validator, bcrypt
 Logging:    Morgan
 ```
-
----
 
 ## Arquitectura del proyecto
 
@@ -101,8 +99,6 @@ devisistore/
     └── helpers.js            ← Funciones de utilidad
 ```
 
----
-
 ## Instalación local
 
 ### Requisitos previos
@@ -134,8 +130,6 @@ npm start
 ```
 
 Abrir en el navegador: [http://localhost:3000](http://localhost:3000)
-
----
 
 ## Variables de entorno
 
@@ -169,8 +163,6 @@ LOGIN_WINDOW_MINUTES=15
 
 > ⚠️ **Nunca subas el archivo `.env` a Git.** Está en `.gitignore` por defecto.
 
----
-
 ## Primer arranque
 
 Al iniciar por primera vez, la aplicación:
@@ -186,8 +178,6 @@ Al iniciar por primera vez, la aplicación:
 3. Comparte esa clave con el primer usuario que quieras invitar.
 4. El usuario va a `/auth/register`, pone su email, contraseña y la clave.
 5. Listo — ya puede crear su negocio en `/dashboard/business`.
-
----
 
 ## Flujo de uso
 
@@ -205,8 +195,6 @@ Admin genera clave → Usuario se registra con la clave
 | `admin` | Panel `/admin`, gestión de usuarios, claves y negocios |
 | `user` | Panel `/dashboard`, su negocio y sus productos |
 | (público) | Sólo páginas públicas `/`, `/shop/:slug` |
-
----
 
 ## Despliegue en Hostinger
 
@@ -257,21 +245,19 @@ pm2 startup  # para que se inicie solo al reiniciar el servidor
 
 Las imágenes se guardan en `public/uploads/`. En un VPS estándar no hay problema. Si usas un servicio con file system efímero (como algunos PaaS), considera migrar a almacenamiento externo (ver sección Futuros pasos).
 
----
-
 ## Consideraciones de seguridad
 
 ### Ya implementado
 
-- ✅ **Helmet**: headers HTTP seguros (CSP, HSTS, XSS protection)
-- ✅ **bcrypt** con factor de coste 12 para contraseñas
-- ✅ **Rate limiting** en `/auth/login` (10 intentos / 15 min por IP)
-- ✅ **express-validator**: validación y sanitización de inputs
-- ✅ **Roles**: middleware `isAuth` e `isAdmin` en todas las rutas protegidas
-- ✅ **Sesiones httpOnly** para evitar acceso JS a la cookie
-- ✅ **Cookies `Secure`** en producción (`NODE_ENV=production`)
-- ✅ **Ownership check**: los productos solo pueden editarse por su propietario
-- ✅ **Multer**: filtro de tipos de archivo y límite de tamaño
+- **Helmet**: headers HTTP seguros (CSP, HSTS, XSS protection)
+- **bcrypt** con factor de coste 12 para contraseñas
+- **Rate limiting** en `/auth/login` (10 intentos / 15 min por IP)
+- **express-validator**: validación y sanitización de inputs
+- **Roles**: middleware `isAuth` e `isAdmin` en todas las rutas protegidas
+- **Sesiones httpOnly** para evitar acceso JS a la cookie
+- **Cookies `Secure`** en producción (`NODE_ENV=production`)
+- **Ownership check**: los productos solo pueden editarse por su propietario
+- **Multer**: filtro de tipos de archivo y límite de tamaño
 
 ### A implementar antes de producción seria
 
@@ -291,11 +277,9 @@ Las imágenes se guardan en `public/uploads/`. En un VPS estándar no hay proble
 - [ ] **Backup automático** del archivo `devisistore.db`
 - [ ] Revisar permisos del directorio `public/uploads/` (solo escritura del proceso Node)
 
----
-
 ## Futuros pasos y mejoras
 
-### 🔷 Prioridad Alta (funcionalidad core)
+### Prioridad Alta (funcionalidad core)
 
 #### 1. Almacenamiento de imágenes en la nube
 Actualmente las imágenes se guardan localmente. Para producción real se recomienda usar un servicio externo:
@@ -326,7 +310,7 @@ Agregar el middleware en `app.js` y pasar `csrfToken()` a cada formulario de las
 
 ---
 
-### 🔶 Prioridad Media (experiencia de usuario)
+### Prioridad Media (experiencia de usuario)
 
 #### 4. Dominio propio para cada negocio (subdominio)
 Permite que cada negocio acceda con `micafeteria.tucatalogo.com` en vez de `tucatalogo.com/shop/micafeteria`.
@@ -363,7 +347,7 @@ Agregar ruta `POST /dashboard/products/import` que procese el archivo y cree los
 
 ---
 
-### 🔷 Mejoras de UX / Diseño
+### Mejoras de UX / Diseño
 
 #### 8. Modo oscuro
 Tailwind soporta modo oscuro con la clase `dark:`. Agregar `darkMode: 'class'` en la config de Tailwind y un toggle en la navbar.
@@ -385,7 +369,7 @@ await sharp(req.file.buffer)
 
 ---
 
-### 🚀 Expansión a SaaS
+### Expansión a SaaS
 
 #### 11. Planes de pago (Freemium → Pro)
 Agregar campo `plan` en la tabla `users` (`free | pro | enterprise`).
@@ -446,8 +430,6 @@ GET /api/v1/shop/:slug/products/:id
 ```
 Autenticar con API key por negocio.
 
----
-
 ## Preguntas frecuentes
 
 **¿Puedo usar MySQL o PostgreSQL en lugar de SQLite?**
@@ -468,12 +450,13 @@ Busca `DevisiStore` en `views/` y `app.js`. También puedes agregar una variable
 **¿Puedo permitir que los negocios tengan múltiples usuarios?**
 Actualmente un usuario = un negocio. Para soportar equipos, agrega una tabla `business_members` con `(business_id, user_id, role)` y actualiza los middlewares de ownership.
 
----
-
 ## Licencia
 
 MIT — libre para uso personal y comercial.
 
 ---
 
-*Desarrollado con ❤️ usando Node.js, Express y TailwindCSS.*
+<p align="center">
+  <sub>Desarrollado por <a href="https://andyclemente.com"><b>Andy Clemente Gago</b></a><br>
+  <a href="https://andyclemente.com">andyclemente.com</a> · <a href="https://github.com/AndyCG03">GitHub</a> · <a href="https://www.linkedin.com/in/andy-clemente-gago/">LinkedIn</a></sub>
+</p>
